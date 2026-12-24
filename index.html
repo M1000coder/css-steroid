@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS Steroid — Gradients, shadows, radius and layout — copy-ready CSS</title>
+<meta name="description" content="A visual playground for gradients, shadows, border radius and flex/grid layout. Tune it, see it, copy production CSS.">
+<style>
+:root{--accent:#6d28d9;--accent2:#db2777;--ink:#17202b;--muted:#5b6b7d;--bg:#f4f6fb;--card:#fff;--line:#dbe3ee;--ok:#137a4a;--bad:#b42318;--warn:#9a6700;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent)}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9;border-radius:8px}
+header{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;padding:28px 20px 34px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}header .wrap{padding:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800;opacity:.92}
+h1{margin:6px 0 6px;font-size:clamp(30px,5vw,48px);line-height:1.05}header p{margin:0;max-width:760px;font-size:17px;opacity:.96}
+main{padding:20px 0 44px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px rgba(20,35,60,.06);min-width:0}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:16px 0 6px;font-size:16px}.muted{color:var(--muted)}.small{font-size:13px}
+label{display:block;font-weight:650;margin:12px 0 4px}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #b9c6d8;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+input[type=color]{height:44px;padding:4px}input[type=range]{padding:0}textarea{min-height:110px;resize:vertical}textarea.code,pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:#101827;color:#e8eef8;border-radius:12px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 130px}.row .shrink{flex:0 1 auto}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:750;cursor:pointer;font:inherit;text-decoration:none}
+button.secondary{background:#e8eef7;color:var(--ink);border:1px solid var(--line)}button.danger{background:#fee4e2;color:#7a271a}
+button:hover{filter:brightness(1.06)}:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar button{flex:0 1 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:#e8eef7;font-size:12px;font-weight:750;margin:2px}
+.pill.ok{background:#dcfae6;color:#05603a}.pill.bad{background:#fee4e2;color:#912018}.pill.warn{background:#fef0c7;color:#93370d}
+.bar{height:12px;background:#e8eef7;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fbfcfe}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:550}.check input{width:auto;margin-top:4px}
+footer{color:var(--muted);padding:22px 0 34px;font-size:14px}
+@media(max-width:640px){header{padding:22px 14px}main .wrap{padding:0 10px}.card{padding:14px}button{min-height:44px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap"><div class="eyebrow">Developer playground</div><h1>CSS Steroid</h1><p>A visual playground for gradients, shadows, border radius and flex/grid layout. Tune it, see it, copy production CSS.</p></div></header>
+<main id="main"><div class="wrap">
+<div class="toolbar" role="group" aria-label="Data actions">
+<button type="button" id="btnSample" class="secondary">Load sample</button>
+<button type="button" id="btnExport" class="secondary">Export JSON</button>
+<label class="btn secondary shrink" style="margin:0">Import JSON<input id="fileImport" type="file" accept="application/json,.json" hidden></label>
+<button type="button" id="btnReset" class="danger">Reset saved data</button>
+<span id="status" role="status" aria-live="polite" class="muted small"></span></div>
+
+<div class="grid">
+<section class="card" aria-labelledby="h-grad"><h2 id="h-grad">Gradient &amp; shape</h2><p class="muted small">Colour, angle, shadow and corners for one component.</p>
+<div class="row"><div><label for="c1">Colour 1</label><input id="c1" type="color" value="#6d28d9"></div>
+<div><label for="c2">Colour 2</label><input id="c2" type="color" value="#db2777"></div>
+<div><label for="gtype">Type</label><select id="gtype"><option value="linear">Linear</option><option value="radial">Radial</option></select></div></div>
+<label for="angle">Angle <span id="angleV"></span></label><input id="angle" type="range" min="0" max="360" value="120">
+<div class="row"><div><label for="sx">Shadow X</label><input id="sx" type="range" min="-40" max="40" value="0"></div>
+<div><label for="sy">Shadow Y</label><input id="sy" type="range" min="-40" max="40" value="18"></div>
+<div><label for="sblur">Blur</label><input id="sblur" type="range" min="0" max="80" value="36"></div></div>
+<div class="row"><div><label for="sspread">Spread</label><input id="sspread" type="range" min="-20" max="30" value="-8"></div>
+<div><label for="scolor">Shadow colour</label><input id="scolor" type="color" value="#3b0764"></div>
+<div><label for="sopacity">Opacity %</label><input id="sopacity" type="range" min="0" max="100" value="35"></div></div>
+<label class="check"><input id="sinset" type="checkbox"> Inset shadow</label>
+<div class="row"><div><label for="r1">Radius TL</label><input id="r1" type="range" min="0" max="80" value="24"></div>
+<div><label for="r2">Radius TR</label><input id="r2" type="range" min="0" max="80" value="24"></div>
+<div><label for="r3">Radius BR</label><input id="r3" type="range" min="0" max="80" value="24"></div>
+<div><label for="r4">Radius BL</label><input id="r4" type="range" min="0" max="80" value="24"></div></div>
+<div id="preview" style="margin-top:18px;padding:34px 22px;color:#fff;text-align:center" aria-label="Live preview"><strong style="font-size:22px">Your component</strong><br><span>Live preview — exactly what the CSS below produces.</span></div>
+</section>
+<section class="card" aria-labelledby="h-layout"><h2 id="h-layout">Flex / grid layout lab</h2><p class="muted small">Arrange the boxes, then copy the container rules.</p>
+<div class="row"><div><label for="display">Display</label><select id="display"><option value="flex">Flex</option><option value="grid">Grid</option></select></div>
+<div><label for="direction">Direction</label><select id="direction"><option>row</option><option>row-reverse</option><option>column</option><option>column-reverse</option></select></div>
+<div><label for="wrap">Wrap</label><select id="wrap"><option>wrap</option><option>nowrap</option></select></div></div>
+<div class="row"><div><label for="justify">Justify</label><select id="justify"><option>flex-start</option><option selected>center</option><option>flex-end</option><option>space-between</option><option>space-around</option><option>space-evenly</option></select></div>
+<div><label for="align">Align</label><select id="align"><option>stretch</option><option selected>center</option><option>flex-start</option><option>flex-end</option><option>baseline</option></select></div>
+<div><label for="gap">Gap px</label><input id="gap" type="range" min="0" max="48" value="12"></div></div>
+<div class="row"><div><label for="cols">Grid columns</label><input id="cols" type="number" min="1" max="6" value="3"></div>
+<div><label for="items">Boxes</label><input id="items" type="number" min="1" max="12" value="6"></div></div>
+<div id="layoutPreview" style="margin-top:16px;border:1px dashed #b9c6d8;border-radius:12px;padding:14px;min-height:150px" aria-label="Layout preview"></div>
+<h3>Presets</h3><div class="row" id="presets"></div>
+</section>
+<section class="card" aria-labelledby="h-code"><h2 id="h-code">Copy-ready CSS</h2><p class="muted small">Component class plus layout container class.</p>
+<label for="cssOut">Generated CSS</label><textarea id="cssOut" class="code" readonly rows="14"></textarea>
+<div class="toolbar"><button type="button" id="btnCopy">Copy CSS</button><button type="button" id="btnDownload" class="secondary">Download .css</button></div>
+<div class="kpis"><div class="kpi"><b id="kBytes">0</b><span>CSS bytes</span></div><div class="kpi"><b id="kRules">0</b><span>declarations</span></div></div>
+<p class="small muted">Tip: paste into your stylesheet and rename <code>.component</code> / <code>.layout</code> to your own class names.</p>
+</section></div>
+
+</div></main>
+<footer><div class="wrap">Runs entirely in your browser. Your data stays in local storage on this device; export a JSON backup before clearing browser data. Generated CSS uses standard properties with no vendor prefixes needed in modern browsers.</div></footer>
+<script id="logic">
+
+const Logic=(()=>{
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0));
+function hexToRgb(hex){const m=String(hex).trim().match(/^#?([0-9a-f]{6})$/i);if(!m)return null;const n=parseInt(m[1],16);return{r:(n>>16)&255,g:(n>>8)&255,b:n&255}}
+function isValidHex(h){return !!hexToRgb(h)}
+function rgba(hex,opacity){const c=hexToRgb(hex)||{r:0,g:0,b:0};const o=clamp(opacity,0,100)/100;return `rgba(${c.r}, ${c.g}, ${c.b}, ${o.toFixed(2)})`}
+function gradientCss(s){return s.gtype==='radial'?`radial-gradient(circle, ${s.c1}, ${s.c2})`:`linear-gradient(${clamp(s.angle,0,360)}deg, ${s.c1}, ${s.c2})`}
+function shadowCss(s){return `${s.sinset?'inset ':''}${s.sx}px ${s.sy}px ${s.sblur}px ${s.sspread}px ${rgba(s.scolor,s.sopacity)}`}
+function radiusCss(s){const v=[s.r1,s.r2,s.r3,s.r4].map(x=>clamp(x,0,200));return v.every(x=>x===v[0])?`${v[0]}px`:v.map(x=>x+'px').join(' ')}
+function layoutCss(s){const lines=[`display: ${s.display};`,`gap: ${clamp(s.gap,0,96)}px;`];
+ if(s.display==='grid'){lines.push(`grid-template-columns: repeat(${clamp(s.cols,1,12)}, 1fr);`);lines.push(`justify-items: ${s.align==='baseline'?'start':s.align};`)}
+ else{lines.push(`flex-direction: ${s.direction};`,`flex-wrap: ${s.wrap};`,`justify-content: ${s.justify};`,`align-items: ${s.align};`)}
+ return lines}
+function buildCss(s){return `.component {\n  background: ${gradientCss(s)};\n  border-radius: ${radiusCss(s)};\n  box-shadow: ${shadowCss(s)};\n}\n\n.layout {\n  ${layoutCss(s).join('\n  ')}\n}`}
+const PRESETS={
+ Sunset:{c1:'#f97316',c2:'#db2777',gtype:'linear',angle:120,sx:0,sy:18,sblur:36,sspread:-8,scolor:'#7c2d12',sopacity:35,sinset:false,r1:24,r2:24,r3:24,r4:24},
+ Ocean:{c1:'#0369a1',c2:'#06b6d4',gtype:'linear',angle:135,sx:0,sy:14,sblur:30,sspread:-6,scolor:'#082f49',sopacity:30,sinset:false,r1:18,r2:18,r3:18,r4:18},
+ Blob:{c1:'#84cc16',c2:'#14b8a6',gtype:'radial',angle:90,sx:6,sy:16,sblur:28,sspread:-4,scolor:'#14532d',sopacity:28,sinset:false,r1:64,r2:28,r3:56,r4:32},
+ Neumorph:{c1:'#e2e8f0',c2:'#f8fafc',gtype:'linear',angle:145,sx:10,sy:10,sblur:24,sspread:0,scolor:'#94a3b8',sopacity:45,sinset:false,r1:28,r2:28,r3:28,r4:28},
+ Midnight:{c1:'#111827',c2:'#4c1d95',gtype:'linear',angle:160,sx:0,sy:22,sblur:44,sspread:-10,scolor:'#000000',sopacity:55,sinset:false,r1:16,r2:16,r3:16,r4:16}};
+const DEFAULTS={...PRESETS.Sunset,c1:'#6d28d9',c2:'#db2777',display:'flex',direction:'row',wrap:'wrap',justify:'center',align:'center',gap:12,cols:3,items:6};
+function normalise(s){const o={...DEFAULTS,...(s||{})};['angle','sx','sy','sblur','sspread','sopacity','r1','r2','r3','r4','gap','cols','items'].forEach(k=>o[k]=Number(o[k])||0);o.sinset=!!o.sinset;return o}
+return{clamp,hexToRgb,isValidHex,rgba,gradientCss,shadowCss,radiusCss,layoutCss,buildCss,PRESETS,DEFAULTS,normalise};
+})();
+
+</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setStatus(m){$('#status').textContent=m}
+function download(name,text,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);setStatus('Copied to clipboard.')}catch(e){setStatus('Copy failed — select the text and copy manually.')}}
+
+const KEY='css-steroid-v1';let state=Logic.normalise(JSON.parse(localStorage.getItem(KEY)||'null'));
+const FIELDS=['c1','c2','gtype','angle','sx','sy','sblur','sspread','scolor','sopacity','r1','r2','r3','r4','display','direction','wrap','justify','align','gap','cols','items'];
+function syncInputs(){FIELDS.forEach(id=>{$('#'+id).value=state[id]});$('#sinset').checked=state.sinset}
+function render(){const css=Logic.buildCss(state);$('#cssOut').value=css;$('#angleV').textContent=state.angle+'°';
+ const p=$('#preview');p.style.background=Logic.gradientCss(state);p.style.borderRadius=Logic.radiusCss(state);p.style.boxShadow=Logic.shadowCss(state);
+ const lp=$('#layoutPreview');lp.style.cssText='margin-top:16px;border:1px dashed #b9c6d8;border-radius:12px;padding:14px;min-height:150px;'+Logic.layoutCss(state).join(';');
+ lp.innerHTML=Array.from({length:Math.min(12,Math.max(1,state.items))},(_,i)=>`<div style="background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:10px;padding:16px 20px;font-weight:800;text-align:center">${i+1}</div>`).join('');
+ $('#kBytes').textContent=new Blob([css]).size;$('#kRules').textContent=(css.match(/;/g)||[]).length;
+ localStorage.setItem(KEY,JSON.stringify(state))}
+FIELDS.forEach(id=>$('#'+id).addEventListener('input',e=>{state[id]=e.target.type==='range'||e.target.type==='number'?Number(e.target.value):e.target.value;render()}));
+$('#sinset').addEventListener('change',e=>{state.sinset=e.target.checked;render()});
+$('#presets').innerHTML=Object.keys(Logic.PRESETS).map(n=>`<button type="button" class="secondary" data-preset="${n}">${n}</button>`).join('');
+$$('#presets button').forEach(b=>b.onclick=()=>{state=Logic.normalise({...state,...Logic.PRESETS[b.dataset.preset]});syncInputs();render();setStatus(b.dataset.preset+' preset applied.')});
+$('#btnCopy').onclick=()=>copyText($('#cssOut').value);
+$('#btnDownload').onclick=()=>download('component.css',$('#cssOut').value,'text/css');
+$('#btnSample').onclick=()=>{state=Logic.normalise({...Logic.PRESETS.Blob,display:'grid',cols:3,items:6,gap:14});syncInputs();render();setStatus('Sample loaded.')};
+$('#btnExport').onclick=()=>download('css-steroid.json',JSON.stringify(state,null,2),'application/json');
+$('#fileImport').onchange=async e=>{try{state=Logic.normalise(JSON.parse(await e.target.files[0].text()));syncInputs();render();setStatus('Imported.')}catch(_){setStatus('Import failed: invalid JSON.')}};
+$('#btnReset').onclick=()=>{localStorage.removeItem(KEY);state=Logic.normalise();syncInputs();render();setStatus('Reset to defaults.')};
+syncInputs();render();
+
+</script></body></html>
