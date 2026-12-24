@@ -2,7 +2,10 @@
 
 ![CSS Steroid hero](assets/hero.svg)
 
-**Gradients, shadows, radius and layout — copy-ready CSS**
+**Tune the gradient, shadow and layout visually — copy CSS that already matches.**
+
+> Proof: every slider updates the live preview and the exact CSS together; presets give you a starting point, not a blank page.
+> **Try it: open `index.html`, move one slider, copy the CSS.**
 
 A visual playground for gradients, shadows, border radius and flex/grid layout. Tune it, see it, copy production CSS.
 
